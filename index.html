@@ -130,7 +130,7 @@
                         </span>
                         <h2 class="text-2xl sm:text-3xl font-extrabold tracking-tight">Master All 3 CCEE Modules (120 Marks)</h2>
                         <p class="text-indigo-100 text-sm sm:text-base">
-                            Practice <strong>96 exam-grade MCQs</strong>, simulate the 40-mark timed CCEE exam, and track your revision across Web Based Java (AC06), .NET 9 &amp; C# 13 (AC07), and OS &amp; SDM (AC08).
+                            Practice <strong id="hero-total-q">400+</strong> exam-grade MCQs across <strong>36 independent syllabus topic sections</strong> (min 10 MCQs each), simulate the 40-mark timed CCEE exam, and track your revision across Web Based Java (AC06), .NET 9 &amp; C# 13 (AC07), and OS &amp; SDM (AC08).
                         </p>
                         <div class="flex flex-wrap gap-3 pt-2">
                             <button onclick="switchTab('practice')" class="px-4 py-2.5 rounded-xl bg-white text-indigo-700 font-semibold text-sm hover:bg-indigo-50 transition shadow-md flex items-center gap-2">
@@ -173,7 +173,7 @@
                     </div>
                     <div class="mt-3 flex items-baseline gap-2">
                         <span id="stat-solved" class="text-2xl font-bold">0</span>
-                        <span id="stat-total-q" class="text-xs text-slate-500">/ 96</span>
+                        <span id="stat-total-q" class="text-xs text-slate-500">/ --</span>
                     </div>
                     <div class="w-full bg-slate-100 dark:bg-slate-800 h-1.5 rounded-full mt-3 overflow-hidden">
                         <div id="bar-solved" class="bg-indigo-500 h-full rounded-full transition-all duration-500" style="width: 0%"></div>
@@ -245,8 +245,8 @@
                                 <div id="mod-java-bar" class="bg-orange-500 h-full rounded-full transition-all" style="width: 0%"></div>
                             </div>
                             <div class="flex justify-between text-[11px] text-slate-400">
-                                <span id="mod-java-solved">0 / 32 solved</span>
-                                <span>Sessions 1–30</span>
+                                <span id="mod-java-solved">0 / -- solved</span>
+                                <span id="mod-java-topics">12 Topics • Sessions 1–30</span>
                             </div>
                         </div>
                     </div>
@@ -276,8 +276,8 @@
                                 <div id="mod-dotnet-bar" class="bg-sky-500 h-full rounded-full transition-all" style="width: 0%"></div>
                             </div>
                             <div class="flex justify-between text-[11px] text-slate-400">
-                                <span id="mod-dotnet-solved">0 / 32 solved</span>
-                                <span>Sessions 1–22</span>
+                                <span id="mod-dotnet-solved">0 / -- solved</span>
+                                <span id="mod-dotnet-topics">12 Topics • Sessions 1–22</span>
                             </div>
                         </div>
                     </div>
@@ -307,8 +307,8 @@
                                 <div id="mod-ossdm-bar" class="bg-emerald-500 h-full rounded-full transition-all" style="width: 0%"></div>
                             </div>
                             <div class="flex justify-between text-[11px] text-slate-400">
-                                <span id="mod-ossdm-solved">0 / 32 solved</span>
-                                <span>OS (8) + SDM (12)</span>
+                                <span id="mod-ossdm-solved">0 / -- solved</span>
+                                <span id="mod-ossdm-topics">12 Topics • OS (5) + SDM (7)</span>
                             </div>
                         </div>
                     </div>
@@ -331,53 +331,129 @@
             </div>
         </section>
 
-        <!-- ==================== TAB 2: TOPIC-WISE MCQ PRACTICE ==================== -->
+        <!-- ==================== TAB 2: INDEPENDENT TOPIC HUB & PRACTICE ==================== -->
         <section id="tab-practice" class="tab-content hidden animate-fade-in space-y-6">
-            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-                <div>
-                    <h2 class="text-2xl font-bold tracking-tight">Topic-Wise MCQ Practice</h2>
-                    <p class="text-sm text-slate-500 dark:text-slate-400">Filter by module, topic, or difficulty. Instant answer reveal with clear explanations.</p>
+            <!-- VIEW A: TOPIC HUB (36 Independent Topic Sections) -->
+            <div id="topic-hub-view" class="space-y-6">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                    <div>
+                        <h2 class="text-2xl font-bold tracking-tight">Independent Topic Sections</h2>
+                        <p class="text-sm text-slate-500 dark:text-slate-400">Every syllabus session has its own dedicated section with subtopic coverage, checklist, and min 10 exam-grade MCQs.</p>
+                    </div>
+                    <div class="flex items-center gap-2 text-xs font-semibold bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 px-3.5 py-2 rounded-xl shrink-0">
+                        <i data-lucide="layers" class="w-4 h-4 text-indigo-500"></i>
+                        <span id="hub-summary-badge" class="text-indigo-600 dark:text-indigo-400">36 Topics • -- MCQs</span>
+                    </div>
                 </div>
-                <div class="flex items-center gap-2 text-xs font-semibold bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 px-3 py-2 rounded-xl">
-                    <span class="text-slate-500">Showing:</span>
-                    <span id="practice-count" class="text-indigo-600 dark:text-indigo-400">96 questions</span>
+
+                <!-- Module Switcher & Search -->
+                <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-3">
+                    <div class="flex flex-wrap gap-2">
+                        <button onclick="selectHubModule('java')" data-hub-mod="java" class="hub-mod-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold border transition flex items-center gap-2">
+                            <i data-lucide="coffee" class="w-4 h-4"></i>
+                            <span>AC06: Web Java</span>
+                            <span id="hub-count-java" class="px-1.5 py-0.5 rounded-md text-[10px] font-mono bg-black/10 dark:bg-white/10">12</span>
+                        </button>
+                        <button onclick="selectHubModule('dotnet')" data-hub-mod="dotnet" class="hub-mod-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold border transition flex items-center gap-2">
+                            <i data-lucide="cpu" class="w-4 h-4"></i>
+                            <span>AC07: .NET 9</span>
+                            <span id="hub-count-dotnet" class="px-1.5 py-0.5 rounded-md text-[10px] font-mono bg-black/10 dark:bg-white/10">12</span>
+                        </button>
+                        <button onclick="selectHubModule('ossdm')" data-hub-mod="ossdm" class="hub-mod-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold border transition flex items-center gap-2">
+                            <i data-lucide="terminal" class="w-4 h-4"></i>
+                            <span>AC08: OS &amp; SDM</span>
+                            <span id="hub-count-ossdm" class="px-1.5 py-0.5 rounded-md text-[10px] font-mono bg-black/10 dark:bg-white/10">12</span>
+                        </button>
+                    </div>
+                    <div class="relative w-full lg:w-72">
+                        <i data-lucide="search" class="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none"></i>
+                        <input id="hub-search" oninput="renderTopicHub()" type="text" placeholder="Search topic or subtopic..." class="w-full rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 pl-9 pr-3 py-2 text-sm focus:ring-2 focus:ring-indigo-500 outline-none">
+                    </div>
                 </div>
+
+                <!-- Module Summary Strip -->
+                <div id="hub-module-banner" class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4 shadow-sm"></div>
+
+                <!-- 12 Independent Topic Cards Grid -->
+                <div id="topic-hub-grid" class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-5"></div>
             </div>
 
-            <!-- Filter Bar -->
-            <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-4 shadow-sm grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
-                <div>
-                    <label class="block text-[11px] font-semibold uppercase tracking-wider text-slate-500 mb-1">Module</label>
-                    <select id="filter-module" onchange="populateTopicFilter(); renderPracticeQuestions();" class="w-full rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 px-3 py-2 text-sm focus:ring-2 focus:ring-indigo-500 outline-none">
-                        <option value="all">All Modules (AC06, AC07, AC08)</option>
-                        <option value="java">AC06: Web Based Java</option>
-                        <option value="dotnet">AC07: Microsoft .NET 9</option>
-                        <option value="ossdm">AC08: OS &amp; SDM</option>
-                    </select>
+            <!-- VIEW B: DEDICATED SINGLE-TOPIC SECTION PAGE -->
+            <div id="topic-detail-view" class="hidden space-y-5">
+                <!-- Breadcrumb & Prev/Next -->
+                <div class="flex flex-wrap items-center justify-between gap-3">
+                    <button onclick="closeTopicSection()" class="px-3.5 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 hover:bg-slate-100 dark:hover:bg-slate-800 text-xs sm:text-sm font-semibold transition flex items-center gap-1.5">
+                        <i data-lucide="arrow-left" class="w-4 h-4"></i>
+                        <span id="td-back-label">Back to Topics</span>
+                    </button>
+                    <div class="flex items-center gap-2">
+                        <button id="td-prev-btn" onclick="navigateAdjacentTopic(-1)" class="px-3 py-1.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 hover:bg-slate-100 dark:hover:bg-slate-800 text-xs font-medium transition flex items-center gap-1 disabled:opacity-40 disabled:cursor-not-allowed">
+                            <i data-lucide="chevron-left" class="w-4 h-4"></i> Prev Topic
+                        </button>
+                        <button id="td-next-btn" onclick="navigateAdjacentTopic(1)" class="px-3 py-1.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 hover:bg-slate-100 dark:hover:bg-slate-800 text-xs font-medium transition flex items-center gap-1 disabled:opacity-40 disabled:cursor-not-allowed">
+                            Next Topic <i data-lucide="chevron-right" class="w-4 h-4"></i>
+                        </button>
+                    </div>
                 </div>
-                <div>
-                    <label class="block text-[11px] font-semibold uppercase tracking-wider text-slate-500 mb-1">Topic / Subtopic</label>
-                    <select id="filter-topic" onchange="renderPracticeQuestions()" class="w-full rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 px-3 py-2 text-sm focus:ring-2 focus:ring-indigo-500 outline-none">
-                        <option value="all">All Topics</option>
-                    </select>
-                </div>
-                <div>
-                    <label class="block text-[11px] font-semibold uppercase tracking-wider text-slate-500 mb-1">Difficulty</label>
-                    <select id="filter-difficulty" onchange="renderPracticeQuestions()" class="w-full rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 px-3 py-2 text-sm focus:ring-2 focus:ring-indigo-500 outline-none">
-                        <option value="all">All Levels</option>
-                        <option value="Easy">Level 1: Easy</option>
-                        <option value="Medium">Level 2: Medium</option>
-                        <option value="Hard">Level 3: Hard</option>
-                    </select>
-                </div>
-                <div>
-                    <label class="block text-[11px] font-semibold uppercase tracking-wider text-slate-500 mb-1">Search Keyword</label>
-                    <input id="filter-search" oninput="renderPracticeQuestions()" type="text" placeholder="e.g., JWT, LINQ, Docker, Paging..." class="w-full rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 px-3 py-2 text-sm focus:ring-2 focus:ring-indigo-500 outline-none">
-                </div>
-            </div>
 
-            <!-- Question Cards List -->
-            <div id="practice-list" class="space-y-4"></div>
+                <!-- Topic Hero Banner -->
+                <div id="td-hero" class="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-5 sm:p-6 shadow-sm space-y-4"></div>
+
+                <!-- Syllabus Subtopic Checklist & Quick Filters -->
+                <details id="td-syllabus-box" open class="group bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl overflow-hidden shadow-sm">
+                    <summary class="cursor-pointer px-5 py-3.5 flex items-center justify-between text-sm font-bold hover:bg-slate-50 dark:hover:bg-slate-800/50 transition select-none">
+                        <span class="flex items-center gap-2">
+                            <i data-lucide="list-checks" class="w-4 h-4 text-indigo-500"></i>
+                            Syllabus Subtopics Coverage &amp; Checklist
+                        </span>
+                        <span class="flex items-center gap-2">
+                            <span id="td-syl-badge" class="text-xs font-mono px-2 py-0.5 rounded-full bg-indigo-500/10 text-indigo-600 dark:text-indigo-400">0/0 revised</span>
+                            <i data-lucide="chevron-down" class="w-4 h-4 text-slate-400 transition-transform group-open:rotate-180"></i>
+                        </span>
+                    </summary>
+                    <div id="td-subtopics-list" class="px-5 py-4 border-t border-slate-200 dark:border-slate-800 grid grid-cols-1 md:grid-cols-2 gap-2.5"></div>
+                </details>
+
+                <!-- Topic Practice Filter Bar -->
+                <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-4 shadow-sm grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+                    <div>
+                        <label class="block text-[11px] font-semibold uppercase tracking-wider text-slate-500 mb-1">Subtopic</label>
+                        <select id="filter-subtopic" onchange="renderTopicQuestions()" class="w-full rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 px-3 py-2 text-sm focus:ring-2 focus:ring-indigo-500 outline-none">
+                            <option value="all">All Subtopics</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-[11px] font-semibold uppercase tracking-wider text-slate-500 mb-1">Difficulty</label>
+                        <select id="filter-difficulty" onchange="renderTopicQuestions()" class="w-full rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 px-3 py-2 text-sm focus:ring-2 focus:ring-indigo-500 outline-none">
+                            <option value="all">All Levels</option>
+                            <option value="Easy">Level 1: Easy</option>
+                            <option value="Medium">Level 2: Medium</option>
+                            <option value="Hard">Level 3: Hard</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-[11px] font-semibold uppercase tracking-wider text-slate-500 mb-1">Status</label>
+                        <select id="filter-status" onchange="renderTopicQuestions()" class="w-full rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 px-3 py-2 text-sm focus:ring-2 focus:ring-indigo-500 outline-none">
+                            <option value="all">All Questions</option>
+                            <option value="unsolved">Unsolved Only</option>
+                            <option value="incorrect">Incorrect Only</option>
+                            <option value="correct">Correct Only</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-[11px] font-semibold uppercase tracking-wider text-slate-500 mb-1">Search in Topic</label>
+                        <input id="filter-search" oninput="renderTopicQuestions()" type="text" placeholder="Search keyword..." class="w-full rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 px-3 py-2 text-sm focus:ring-2 focus:ring-indigo-500 outline-none">
+                    </div>
+                </div>
+
+                <div class="flex items-center justify-between text-xs font-semibold text-slate-500 px-1">
+                    <span id="practice-count">Showing 0 questions</span>
+                    <button onclick="resetTopicFilters()" class="text-indigo-600 dark:text-indigo-400 hover:underline">Clear filters</button>
+                </div>
+
+                <!-- Question Cards List -->
+                <div id="practice-list" class="space-y-4"></div>
+            </div>
         </section>
 
         <!-- ==================== TAB 3: LEVEL-WISE MOCK TESTS ==================== -->
@@ -549,7 +625,7 @@
                         </div>
                     </div>
                     <div class="mt-6 flex justify-center gap-3">
-                        <button onclick="backToMockSetup()" class="px-5 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-semibold text-sm transition">Take Another Mock</button>
+                        <button id="res-primary-btn" onclick="backToMockSetup()" class="px-5 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-semibold text-sm transition">Take Another Mock</button>
                         <button onclick="switchTab('dashboard')" class="px-5 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800 text-sm font-medium transition">Back to Dashboard</button>
                     </div>
                 </div>
@@ -602,6 +678,11 @@
             </div>
         </div>
     </div>
+
+    <!-- Modular Syllabus-Aligned Question Banks -->
+    <script src="data/java.js"></script>
+    <script src="data/dotnet.js"></script>
+    <script src="data/ossdm.js"></script>
 
     <script>
         // ============================================================
@@ -671,111 +752,30 @@
         };
 
         // ============================================================
-        // 2. CURATED QUESTION BANK (96 EXAM-GRADE MCQs: 32 per module)
+        // 2. MODULAR QUESTION BANK (loaded from data/*.js)
         // ============================================================
-        const QUESTIONS = [
-            // ---------- AC06: WEB BASED JAVA (32 MCQs) ----------
-            { id: "j1", module: "java", topic: "JavaEE & Servlets", difficulty: "Easy", q: "Which method is called only ONCE during the entire lifecycle of a Servlet?", options: ["service()", "doGet()", "init()", "destroyRequest()"], ans: 2, exp: "The Servlet container calls init() exactly once when loading the Servlet into memory, service() for every request, and destroy() once before unloading." },
-            { id: "j2", module: "java", topic: "JavaEE & Servlets", difficulty: "Easy", q: "Which HTTP method is idempotent and typically used to replace an existing resource entirely?", options: ["POST", "PUT", "PATCH", "CONNECT"], ans: 1, exp: "PUT replaces the target resource with the request payload and is idempotent (calling it multiple times yields the same server state)." },
-            { id: "j3", module: "java", topic: "JavaEE & Servlets", difficulty: "Medium", q: "What is the key difference between RequestDispatcher.forward() and HttpServletResponse.sendRedirect()?", options: ["forward() performs a client-side redirect; sendRedirect() is server-side", "forward() retains the same request/response objects on the server; sendRedirect() creates a new HTTP request from the client", "sendRedirect() is faster because it skips the browser", "forward() changes the URL in the browser address bar"], ans: 1, exp: "forward() transfers control internally on the server preserving request attributes and URL, whereas sendRedirect() sends HTTP 302 to the client triggering a brand-new GET request." },
-            { id: "j4", module: "java", topic: "JavaEE & Servlets", difficulty: "Medium", q: "Which Servlet annotation replaces traditional <filter> mapping in web.xml?", options: ["@WebServlet", "@WebListener", "@WebFilter", "@ServletFilter"], ans: 2, exp: "@WebFilter maps a javax/jakarta.servlet.Filter to URL patterns or servlet names." },
-            { id: "j5", module: "java", topic: "JavaEE & Servlets", difficulty: "Hard", q: "In Jakarta EE / Servlet 5+, which package replaced javax.servlet.*?", options: ["org.apache.servlet.*", "jakarta.servlet.*", "java.ee.servlet.*", "sun.servlet.*"], ans: 1, exp: "Following the transition from Java EE to Eclipse Jakarta EE, all javax.* enterprise packages migrated to jakarta.*." },
-            { id: "j6", module: "java", topic: "MVC & JSP", difficulty: "Easy", q: "Which JSP element is used to import Java classes or define page-level settings like contentType and errorPage?", options: ["Scriptlet <% %>", "Declaration <%! %>", "Page Directive <%@ page ... %>", "Expression <%= %>"], ans: 2, exp: "The <%@ page ... %> directive provides translation-time instructions to the JSP container such as imports, errorPage, isErrorPage, and session." },
-            { id: "j7", module: "java", topic: "MVC & JSP", difficulty: "Medium", q: "Which JSP implicit object is ONLY available when isErrorPage=\"true\" is set in the page directive?", options: ["error", "exception", "throwable", "pageContext"], ans: 1, exp: "The implicit 'exception' object (java.lang.Throwable) is injected exclusively into JSP error pages marked with isErrorPage=\"true\"." },
-            { id: "j8", module: "java", topic: "MVC & JSP", difficulty: "Medium", q: "In JSP Expression Language (EL), what is the order in which scopes are searched when resolving ${user}?", options: ["application → session → request → page", "page → request → session → application", "request → page → session → application", "session → request → page → application"], ans: 1, exp: "EL searches from narrowest to widest scope: pageScope → requestScope → sessionScope → applicationScope." },
-            { id: "j9", module: "java", topic: "Maven & Hibernate", difficulty: "Easy", q: "Which Maven lifecycle phase compiles source code, runs unit tests, and creates the JAR/WAR archive in target/?", options: ["compile", "test", "package", "verify"], ans: 2, exp: "The 'package' phase executes compile, test, and bundles the compiled code into a distributable format (JAR/WAR)." },
-            { id: "j10", module: "java", topic: "Maven & Hibernate", difficulty: "Medium", q: "In Hibernate, which entity state indicates an object is associated with an open Session and any field changes will be synchronized to the DB on commit?", options: ["Transient", "Persistent (Managed)", "Detached", "Removed"], ans: 1, exp: "A Persistent/Managed entity is tracked by the Hibernate Persistence Context (dirty checking automatically generates SQL UPDATEs on flush/commit)." },
-            { id: "j11", module: "java", topic: "Maven & Hibernate", difficulty: "Hard", q: "Which Hibernate fetch type is the DEFAULT for @OneToMany and @ManyToMany associations?", options: ["FetchType.EAGER", "FetchType.LAZY", "FetchType.JOIN", "FetchType.SELECT"], ans: 1, exp: "Collection-valued associations (@OneToMany, @ManyToMany) default to LAZY to avoid loading huge datasets unnecessarily, while single-valued (@ManyToOne, @OneToOne) default to EAGER." },
-            { id: "j12", module: "java", topic: "Maven & Hibernate", difficulty: "Medium", q: "In HQL/JPQL, what do you reference in the FROM clause?", options: ["Database table name and column names", "Entity class name and Java field/property names", "SQL stored procedure name", "Primary key column only"], ans: 1, exp: "HQL/JPQL is object-oriented and references Entity class names and their mapped Java fields rather than raw SQL table/column names." },
-            { id: "j13", module: "java", topic: "Spring Framework", difficulty: "Easy", q: "What is the default scope of a Spring Bean if no @Scope annotation is specified?", options: ["prototype", "request", "singleton", "session"], ans: 2, exp: "Spring defaults to singleton scope, meaning one shared bean instance per Spring IoC container." },
-            { id: "j14", module: "java", topic: "Spring Framework", difficulty: "Easy", q: "Which component acts as the Front Controller in Spring MVC?", options: ["ViewResolver", "HandlerMapping", "DispatcherServlet", "BeanFactory"], ans: 2, exp: "DispatcherServlet intercepts all incoming HTTP requests and coordinates HandlerMapping, Controllers, and ViewResolver." },
-            { id: "j15", module: "java", topic: "Spring Framework", difficulty: "Medium", q: "Which annotation resolves ambiguity when multiple beans of the same type exist for @Autowired injection?", options: ["@Primary or @Qualifier", "@Scope", "@ComponentScan", "@BeanName"], ans: 0, exp: "@Qualifier(\"beanName\") explicitly picks the bean to inject, while @Primary sets a default candidate when multiple matching beans exist." },
-            { id: "j16", module: "java", topic: "Spring Framework", difficulty: "Hard", q: "Which Spring dependency injection style is recommended for mandatory dependencies because it supports final fields and immutability?", options: ["Field injection (@Autowired on field)", "Setter injection", "Constructor injection", "Interface injection"], ans: 2, exp: "Constructor injection ensures required dependencies are non-null at object creation, allows final fields, and simplifies unit testing." },
-            { id: "j17", module: "java", topic: "Spring Boot", difficulty: "Easy", q: "@SpringBootApplication is a meta-annotation combining which three annotations?", options: ["@Configuration, @EnableAutoConfiguration, @ComponentScan", "@Service, @Repository, @Controller", "@RestController, @Autowired, @Bean", "@Entity, @Table, @Id"], ans: 0, exp: "@SpringBootApplication combines @SpringBootConfiguration (@Configuration), @EnableAutoConfiguration, and @ComponentScan." },
-            { id: "j18", module: "java", topic: "Spring Boot", difficulty: "Medium", q: "Which embedded servlet container is included by default with spring-boot-starter-web?", options: ["Jetty", "Undertow", "Apache Tomcat", "GlassFish"], ans: 2, exp: "spring-boot-starter-web pulls in Apache Tomcat as the default embedded container." },
-            { id: "j19", module: "java", topic: "Spring Boot", difficulty: "Medium", q: "What is the purpose of Spring Boot Starters (e.g., spring-boot-starter-data-jpa)?", options: ["To compile Java code into native binaries", "To aggregate curated, compatible dependencies for a specific capability", "To replace Maven/Gradle", "To generate UI HTML templates"], ans: 1, exp: "Starters simplify dependency management by bundling compatible transitive libraries for a given feature." },
-            { id: "j20", module: "java", topic: "Spring Data JPA", difficulty: "Easy", q: "Which Spring Data interface adds pagination, sorting, and flush() support on top of CrudRepository?", options: ["BaseRepository", "JpaRepository", "PagingRepository", "EntityRepository"], ans: 1, exp: "JpaRepository extends ListCrudRepository and ListPagingAndSortingRepository, adding JPA-specific operations like flush() and saveAllAndFlush()." },
-            { id: "j21", module: "java", topic: "Spring Data JPA", difficulty: "Medium", q: "Which annotation is mandatory when executing an UPDATE or DELETE query via @Query in Spring Data JPA?", options: ["@Transactional only", "@Modifying (along with @Transactional)", "@NativeQuery", "@Flush"], ans: 1, exp: "@Modifying informs Spring Data JPA that the query alters data instead of performing a SELECT." },
-            { id: "j22", module: "java", topic: "Spring Data JPA", difficulty: "Hard", q: "Given a derived query method findByEmailAndActiveTrue(String email), what SQL condition does Spring Data generate?", options: ["WHERE email = ? OR active = true", "WHERE email = ? AND active = true", "WHERE email LIKE ? AND active IS NULL", "Invalid method name"], ans: 1, exp: "Spring Data parses property names and keywords ('And', 'True') to generate WHERE email = ? AND active = true." },
-            { id: "j23", module: "java", topic: "Spring AOP", difficulty: "Easy", q: "In Spring AOP, what is an expression that matches specific Join Points (methods) where Advice should be applied?", options: ["Aspect", "Weaving", "Pointcut", "Target"], ans: 2, exp: "A Pointcut defines a predicate/expression (e.g., execution(* com.app.service.*.*(..))) that selects which Join Points trigger an Advice." },
-            { id: "j24", module: "java", topic: "Spring AOP", difficulty: "Hard", q: "Which AOP Advice type is the most powerful because it can prevent the target method from executing and modify its return value?", options: ["@Before", "@After", "@AfterReturning", "@Around"], ans: 3, exp: "@Around wraps the target method invocation via ProceedingJoinPoint.proceed(), allowing full control before, after, and over the return value/exception." },
-            { id: "j25", module: "java", topic: "REST Services", difficulty: "Easy", q: "@RestController is a convenience annotation combining:", options: ["@Controller + @ResponseBody", "@Service + @ResponseBody", "@Component + @RequestMapping", "@Controller + @ModelAttribute"], ans: 0, exp: "@RestController combines @Controller and @ResponseBody so return values are serialized directly to HTTP response bodies (JSON/XML)." },
-            { id: "j26", module: "java", topic: "REST Services", difficulty: "Medium", q: "Which annotation binds a value from the URL path template /users/{id} to a controller method parameter?", options: ["@RequestParam", "@PathVariable", "@RequestBody", "@RequestHeader"], ans: 1, exp: "@PathVariable extracts URI template variables like {id}, whereas @RequestParam reads query parameters (?id=5)." },
-            { id: "j27", module: "java", topic: "REST Services", difficulty: "Medium", q: "Which HTTP status code is most appropriate after successfully creating a new resource via POST?", options: ["200 OK", "201 Created", "204 No Content", "302 Found"], ans: 1, exp: "201 Created indicates the request succeeded and resulted in one or more new resources being created." },
-            { id: "j28", module: "java", topic: "Spring Testing", difficulty: "Medium", q: "Which Spring Boot test slice annotation loads ONLY the web layer (Controllers, Filters) without starting the full context or DB?", options: ["@SpringBootTest", "@DataJpaTest", "@WebMvcTest", "@MockBean"], ans: 2, exp: "@WebMvcTest auto-configures MockMvc for testing Spring MVC controllers in isolation." },
-            { id: "j29", module: "java", topic: "Spring Security & JWT", difficulty: "Easy", q: "Which three Base64URL-encoded sections make up a standard JSON Web Token (JWT)?", options: ["Header.Payload.Signature", "User.Password.Token", "Key.Value.Hash", "Issuer.Audience.Secret"], ans: 0, exp: "A JWT consists of Header (algorithm/type), Payload (claims), and Signature separated by dots (.)." },
-            { id: "j30", module: "java", topic: "Spring Security & JWT", difficulty: "Hard", q: "In Spring Security 6, how do you configure stateless REST APIs using JWT so the server does not create HttpSessions?", options: ["SessionCreationPolicy.ALWAYS", "SessionCreationPolicy.IF_REQUIRED", "SessionCreationPolicy.STATELESS", "SessionCreationPolicy.NEVER"], ans: 2, exp: "SessionCreationPolicy.STATELESS instructs Spring Security never to create or use an HttpSession to obtain the SecurityContext." },
-            { id: "j31", module: "java", topic: "Microservices", difficulty: "Medium", q: "Which Spring Cloud component allows microservices to communicate declaratively using annotated Java interfaces instead of boilerplate RestTemplate code?", options: ["Eureka Server", "Spring Cloud Gateway", "OpenFeign", "Spring Config"], ans: 2, exp: "OpenFeign generates HTTP client implementations automatically from declarative Java interfaces." },
-            { id: "j32", module: "java", topic: "Microservices", difficulty: "Hard", q: "What is the primary role of an API Gateway in a Microservices architecture?", options: ["Storing relational database backups", "Single entry point handling routing, authentication, rate limiting, and load balancing", "Compiling Java code across services", "Running unit tests"], ans: 1, exp: "An API Gateway provides a unified entry point for clients, offloading cross-cutting concerns like routing, auth, TLS termination, and throttling." },
+        const QUESTIONS = (window.CCEE_QUESTIONS || []).slice();
 
-            // ---------- AC07: MICROSOFT .NET 9 & C# 13 (32 MCQs) ----------
-            { id: "d1", module: "dotnet", topic: ".NET Framework & CLR", difficulty: "Easy", q: "When C# code is compiled by the Roslyn compiler, what intermediate format is generated inside the .dll or .exe?", options: ["Native x64 Machine Code", "Bytecode for JVM", "MSIL / CIL (Common Intermediate Language)", "Assembly .asm text"], ans: 2, exp: "C# compiles to CIL/IL (Intermediate Language) along with metadata. The CLR's JIT compiler converts IL to native machine code at runtime." },
-            { id: "d2", module: "dotnet", topic: ".NET Framework & CLR", difficulty: "Easy", q: "Which component of the CLR defines the common data types shared across all .NET languages (C#, F#, VB.NET)?", options: ["JIT", "CTS (Common Type System)", "ILDASM", "NuGet"], ans: 1, exp: "CTS ensures type interoperability across .NET languages (e.g., C# int maps to System.Int32)." },
-            { id: "d3", module: "dotnet", topic: ".NET Framework & CLR", difficulty: "Medium", q: "In .NET Garbage Collection, which generation holds short-lived objects (like local variables) and is collected most frequently?", options: ["Generation 0", "Generation 1", "Generation 2", "Large Object Heap (LOH)"], ans: 0, exp: "Gen 0 holds newly allocated short-lived objects and is collected fastest and most often by the CLR GC." },
-            { id: "d4", module: "dotnet", topic: "C# Basics & OOP", difficulty: "Easy", q: "Which C# keyword allows passing a variable number of arguments as an array to a method?", options: ["varargs", "params", "spread", "ref"], ans: 1, exp: "The 'params' keyword lets a method accept zero or more comma-separated arguments packed into a parameter array." },
-            { id: "d5", module: "dotnet", topic: "C# Basics & OOP", difficulty: "Medium", q: "What is the difference between 'ref' and 'out' parameters in C#?", options: ["'ref' must be initialized by the caller before passing; 'out' must be assigned inside the called method before returning", "'out' cannot be used with value types", "'ref' is read-only inside the method", "There is no difference"], ans: 0, exp: "ref requires initialization prior to the call (two-way), while out does not require caller initialization but MUST be assigned by the callee." },
-            { id: "d6", module: "dotnet", topic: "Inheritance & Interfaces", difficulty: "Medium", q: "In C#, what happens when a derived class declares a method with the same signature as a base class method using the 'new' keyword?", options: ["Runtime polymorphism (overriding)", "Method hiding (resolved by reference type at compile time)", "Compilation error", "Abstract implementation"], ans: 1, exp: "'new' hides the base member rather than overriding it; the method called depends on the declared reference type, not the runtime object type." },
-            { id: "d7", module: "dotnet", topic: "Inheritance & Interfaces", difficulty: "Medium", q: "Which C# keyword prevents a class from being inherited by any other class?", options: ["final", "static", "sealed", "const"], ans: 2, exp: "The 'sealed' modifier prevents derivation from a class or further overriding of an inherited virtual method." },
-            { id: "d8", module: "dotnet", topic: "Inheritance & Interfaces", difficulty: "Hard", q: "When a class implements an interface explicitly (e.g., void IFoo.Bar()), how can Bar() be invoked?", options: ["Directly on the class instance", "Only through a reference of type IFoo", "Using the static class name", "Only via Reflection"], ans: 1, exp: "Explicit interface members are not public on the class surface; they can only be accessed when cast to the interface type." },
-            { id: "d9", module: "dotnet", topic: "Value & Ref Types", difficulty: "Easy", q: "Which of the following is a VALUE type in C#?", options: ["string", "class", "struct", "object"], ans: 2, exp: "struct, enum, and primitive numeric/bool/char types are value types (typically stack-allocated or inline). class, string, array, and delegates are reference types." },
-            { id: "d10", module: "dotnet", topic: "Value & Ref Types", difficulty: "Medium", q: "What does the null-coalescing assignment operator (x ??= 10;) do in C#?", options: ["Always assigns 10 to x", "Assigns 10 to x ONLY if x is currently null", "Throws NullReferenceException if x is null", "Compares x to 10"], ans: 1, exp: "x ??= y evaluates and assigns y to x only if x is null." },
-            { id: "d11", module: "dotnet", topic: "Value & Ref Types", difficulty: "Hard", q: "In C# 8+ ranges, what does the expression arr[^1] return?", options: ["The first element", "The last element", "The second-to-last element", "Array length"], ans: 1, exp: "The index-from-end operator ^1 accesses the last element of an array or collection (arr.Length - 1)." },
-            { id: "d12", module: "dotnet", topic: "Generics & Collections", difficulty: "Easy", q: "Which generic collection in System.Collections.Generic stores key-value pairs with O(1) average lookup?", options: ["List<T>", "Queue<T>", "Dictionary<TKey, TValue>", "SortedSet<T>"], ans: 2, exp: "Dictionary<TKey, TValue> is hash-table based and provides O(1) average lookup by key." },
-            { id: "d13", module: "dotnet", topic: "Generics & Collections", difficulty: "Medium", q: "What does the generic constraint 'where T : class, new()' enforce?", options: ["T must be a value type with no constructor", "T must be a reference type with a public parameterless constructor", "T must inherit from System.New", "T must be an interface"], ans: 1, exp: "'class' requires T to be a reference type, and 'new()' requires a public parameterless constructor." },
-            { id: "d14", module: "dotnet", topic: "Delegates & Lambdas", difficulty: "Easy", q: "Which built-in .NET delegate represents a method that returns void and accepts 0 to 16 parameters?", options: ["Func<T>", "Action<T>", "Predicate<T>", "Converter<T>"], ans: 1, exp: "Action encapsulates void-returning methods. Func returns a value, and Predicate<T> returns bool for a single T parameter." },
-            { id: "d15", module: "dotnet", topic: "Delegates & Lambdas", difficulty: "Medium", q: "For a Func<int, int, string>, what are the parameter types and return type?", options: ["Takes string, returns two ints", "Takes two ints, returns string", "Takes one int, returns one int", "Takes void, returns string"], ans: 1, exp: "In Func<...>, the last generic type argument is ALWAYS the return type." },
-            { id: "d16", module: "dotnet", topic: "Exception Handling & Events", difficulty: "Medium", q: "Which C# keyword rethrows the caught exception while preserving its original stack trace?", options: ["throw ex;", "throw;", "rethrow;", "return ex;"], ans: 1, exp: "Bare 'throw;' preserves the original stack trace, whereas 'throw ex;' resets the stack trace to the current line." },
-            { id: "d17", module: "dotnet", topic: "Exception Handling & Events", difficulty: "Medium", q: "What does the 'checked' block do in C#?", options: ["Validates nullability at runtime", "Enables arithmetic overflow checking, throwing OverflowException", "Locks a thread", "Checks SQL syntax"], ans: 1, exp: "Inside a checked block, integer arithmetic overflow throws OverflowException instead of silently wrapping around." },
-            { id: "d18", module: "dotnet", topic: "LINQ", difficulty: "Medium", q: "What is 'deferred execution' in LINQ to Objects?", options: ["LINQ queries run on a background thread automatically", "The query is not executed when defined; it executes only when iterated (e.g., foreach, ToList())", "Queries wait 5 seconds before running", "Errors are ignored until compilation"], ans: 1, exp: "Most LINQ operators (Where, Select, OrderBy) return an IEnumerable<T> that executes lazily upon enumeration or materialization (.ToList(), .Count())." },
-            { id: "d19", module: "dotnet", topic: "LINQ", difficulty: "Hard", q: "Which LINQ method throws an exception if a sequence contains MORE than one element, but returns default(T) if empty?", options: ["FirstOrDefault()", "Single()", "SingleOrDefault()", "Any()"], ans: 2, exp: "SingleOrDefault() expects 0 or 1 element: returns default if 0, returns the element if 1, and throws InvalidOperationException if >1." },
-            { id: "d20", module: "dotnet", topic: "LINQ", difficulty: "Easy", q: "How must an Extension Method be declared in C#?", options: ["As an instance method in a sealed class", "As a static method inside a static class with the 'this' modifier on the first parameter", "As a virtual method in an abstract class", "As a private method"], ans: 1, exp: "Extension methods must be static methods inside a top-level static class, with 'this' before the first parameter type." },
-            { id: "d21", module: "dotnet", topic: "Reflection & File I/O", difficulty: "Medium", q: "Which namespace contains core classes for inspecting assembly metadata and dynamically loading types in .NET?", options: ["System.IO", "System.Reflection", "System.Linq", "System.Net"], ans: 1, exp: "System.Reflection provides Assembly, Type, MethodInfo, PropertyInfo, etc. for runtime inspection and dynamic invocation." },
-            { id: "d22", module: "dotnet", topic: "Multithreading & Tasks", difficulty: "Medium", q: "Which C# keyword ensures mutual exclusion around a critical section using Monitor.Enter/Exit under the hood?", options: ["mutex", "sync", "lock", "atomic"], ans: 2, exp: "The 'lock(obj)' statement compiles to a try/finally block calling Monitor.Enter and Monitor.Exit." },
-            { id: "d23", module: "dotnet", topic: "Multithreading & Tasks", difficulty: "Hard", q: "In an async method, what happens when execution hits 'await someTask;' and the task is not yet complete?", options: ["The current thread blocks synchronously until completion", "Control yields back to the caller immediately without blocking the thread", "A new OS process is spawned", "The program terminates"], ans: 1, exp: "await suspends the async method and releases the thread to do other work; a continuation resumes once the Task finishes." },
-            { id: "d24", module: "dotnet", topic: "ASP.NET Core MVC", difficulty: "Easy", q: "Which state management object in ASP.NET Core MVC persists data across a SINGLE HTTP redirect (from one action to the next)?", options: ["ViewBag", "ViewData", "TempData", "ModelState"], ans: 2, exp: "TempData is designed to survive a single redirect (commonly used in Post-Redirect-Get), whereas ViewBag/ViewData only live for the current request." },
-            { id: "d25", module: "dotnet", topic: "ASP.NET Core MVC", difficulty: "Medium", q: "What is the purpose of [ValidateAntiForgeryToken] in an ASP.NET Core MVC POST action?", options: ["Prevents SQL Injection", "Prevents Cross-Site Request Forgery (CSRF) attacks", "Encrypts passwords", "Compresses JSON responses"], ans: 1, exp: "[ValidateAntiForgeryToken] validates the hidden anti-forgery form token against the cookie token to block CSRF attacks." },
-            { id: "d26", module: "dotnet", topic: "ASP.NET Core MVC", difficulty: "Medium", q: "In ADO.NET, which object is used for fast, forward-only, read-only streaming of query results from SQL Server?", options: ["SqlDataAdapter", "DataSet", "SqlDataReader", "SqlCommandBuilder"], ans: 2, exp: "SqlDataReader operates in connected mode for fast, forward-only, read-only access row by row." },
-            { id: "d27", module: "dotnet", topic: "EF Core", difficulty: "Easy", q: "In Entity Framework Core, which class represents a session with the database and contains DbSet<T> properties?", options: ["DbConnection", "DbContext", "EntityManager", "DataAdapter"], ans: 1, exp: "DbContext is the unit-of-work and repository coordinator in EF Core." },
-            { id: "d28", module: "dotnet", topic: "EF Core", difficulty: "Medium", q: "Which CLI command creates a new database migration file in EF Core Code First?", options: ["dotnet ef database update", "dotnet ef migrations add InitCreate", "dotnet build --migrate", "dotnet ef schema sync"], ans: 1, exp: "dotnet ef migrations add <Name> scaffolds the migration file; dotnet ef database update applies it to the DB." },
-            { id: "d29", module: "dotnet", topic: "EF Core", difficulty: "Hard", q: "In EF Core, which Fluent API configuration takes precedence over Data Annotations when both are applied to the same property?", options: ["Data Annotations", "Fluent API (in OnModelCreating)", "Whichever is alphabetically first", "Neither; it throws a compile error"], ans: 1, exp: "Fluent API has higher precedence than Data Annotations, which in turn override EF Core conventions." },
-            { id: "d30", module: "dotnet", topic: "Web APIs & React", difficulty: "Medium", q: "Why must CORS (Cross-Origin Resource Sharing) be configured when a React app on localhost:5173 calls an ASP.NET Core Web API on localhost:5000?", options: ["Because React uses TypeScript", "Browsers enforce the Same-Origin Policy blocking cross-port/domain requests unless the server sends CORS headers", "To enable HTTPS", "To speed up JSON parsing"], ans: 1, exp: "Different ports count as different origins. The Web API must return Access-Control-Allow-Origin headers via CORS middleware." },
-            { id: "d31", module: "dotnet", topic: "Web APIs & React", difficulty: "Easy", q: "Which ASP.NET Core attribute marks a controller class as a RESTful API enabling automatic model validation (400) and parameter binding inference?", options: ["[Controller]", "[ApiController]", "[RestService]", "[WebMethod]"], ans: 1, exp: "[ApiController] enables API-specific behaviors like automatic HTTP 400 validation errors and source inference ([FromBody], etc.)." },
-            { id: "d32", module: "dotnet", topic: "Web APIs & React", difficulty: "Hard", q: "In ASP.NET Core middleware pipeline (Program.cs), in what order must app.UseCors(), app.UseAuthentication(), and app.UseAuthorization() appear?", options: ["UseAuthorization → UseAuthentication → UseCors", "UseCors → UseAuthentication → UseAuthorization", "Order does not matter", "UseAuthentication → UseCors → UseAuthorization"], ans: 1, exp: "CORS should run before auth so preflight OPTIONS requests succeed, and UseAuthentication must precede UseAuthorization so HttpContext.User is populated." },
+        function escapeHtml(str) {
+            return String(str ?? "")
+                .replace(/&/g, "&amp;")
+                .replace(/</g, "&lt;")
+                .replace(/>/g, "&gt;")
+                .replace(/"/g, "&quot;")
+                .replace(/'/g, "&#39;");
+        }
 
-            // ---------- AC08: OS & SDM (32 MCQs: 16 OS + 16 SDM) ----------
-            { id: "o1", module: "ossdm", topic: "OS & Linux", difficulty: "Easy", q: "What is the numeric (octal) representation of Linux file permission 'rwxr-xr--'?", options: ["755", "754", "644", "744"], ans: 1, exp: "rwx = 4+2+1 = 7, r-x = 4+0+1 = 5, r-- = 4+0+0 = 4 → 754." },
-            { id: "o2", module: "ossdm", topic: "OS & Linux", difficulty: "Easy", q: "Which Linux operator redirects standard output (stdout) and APPENDS it to a file without overwriting existing content?", options: [">", ">>", "|", "<"], ans: 1, exp: ">> appends stdout to the file, while > overwrites it and | pipes stdout to another command's stdin." },
-            { id: "o3", module: "ossdm", topic: "OS & Linux", difficulty: "Medium", q: "In Bash shell scripting, what does the special variable '$?' hold?", options: ["The process ID of the current shell", "The exit status of the last executed command (0 = success)", "The number of command-line arguments", "The script filename"], ans: 1, exp: "$? stores the exit code of the most recently executed foreground command (0 indicates success)." },
-            { id: "o4", module: "ossdm", topic: "Processes & Scheduling", difficulty: "Easy", q: "Which of the following is shared among all threads belonging to the same process?", options: ["Program Counter (PC)", "Registers", "Stack", "Code/Data/Heap memory section"], ans: 3, exp: "Threads share the process's code, data, heap, and open files, while each thread has its own stack, registers, and program counter." },
-            { id: "o5", module: "ossdm", topic: "Processes & Scheduling", difficulty: "Medium", q: "What does the fork() system call return to the CHILD process upon successful creation?", options: ["The child's PID", "0", "-1", "The parent's PID"], ans: 1, exp: "fork() returns 0 to the child process, the child's positive PID to the parent process, and -1 on failure." },
-            { id: "o6", module: "ossdm", topic: "Processes & Scheduling", difficulty: "Medium", q: "What is a 'Zombie' process in Linux/Unix?", options: ["A process whose parent terminated before it", "A process that has finished execution but still has an entry in the process table waiting for its parent to read its exit status", "A process consuming 100% CPU", "A stopped daemon"], ans: 1, exp: "A zombie (defunct) process has exited, but its parent hasn't called wait()/waitpid() yet. An orphan process has a dead parent." },
-            { id: "o7", module: "ossdm", topic: "Processes & Scheduling", difficulty: "Hard", q: "Which CPU scheduling algorithm is mathematically optimal for minimizing average waiting time?", options: ["FCFS", "Round Robin", "Shortest Job First (SJF)", "Priority"], ans: 2, exp: "SJF (or Shortest Remaining Time First in preemptive form) minimizes average waiting time, though it can cause starvation for long jobs." },
-            { id: "o8", module: "ossdm", topic: "Processes & Scheduling", difficulty: "Hard", q: "What is 'Belady's Anomaly' in page replacement?", options: ["Increasing page frames decreases page faults", "Increasing the number of page frames unexpectedly INCREASES page faults (occurs in FIFO)", "TLB miss penalty doubles", "CPU switches to kernel mode infinitely"], ans: 1, exp: "Belady's anomaly occurs in FIFO page replacement where allocating more physical frames results in MORE page faults." },
-            { id: "o9", module: "ossdm", topic: "Memory Management", difficulty: "Easy", q: "Which contiguous memory allocation strategy allocates the smallest free hole that is large enough for the process?", options: ["First Fit", "Best Fit", "Worst Fit", "Next Fit"], ans: 1, exp: "Best Fit searches for the smallest sufficient hole, often leaving tiny unusable fragments." },
-            { id: "o10", module: "ossdm", topic: "Memory Management", difficulty: "Medium", q: "What is the purpose of the TLB (Translation Lookaside Buffer)?", options: ["Store swapped-out disk pages", "High-speed associative cache that stores recent virtual-to-physical page translations", "Prevent deadlocks", "Compress kernel binaries"], ans: 1, exp: "TLB speeds up paging address translation by caching recent page table entries." },
-            { id: "o11", module: "ossdm", topic: "Memory Management", difficulty: "Medium", q: "Paging eliminates External Fragmentation, but which problem can it still suffer from?", options: ["Internal Fragmentation (unused space inside the last allocated page frame)", "Segment overflow", "Thrashing only", "Buffer underflow"], ans: 0, exp: "Because memory is allocated in fixed-size frames, the final frame of a process may have unused bytes (internal fragmentation)." },
-            { id: "o12", module: "ossdm", topic: "Memory Management", difficulty: "Hard", q: "What does the 'Dirty Bit' (Modify Bit) in a page table entry indicate?", options: ["The page contains a virus", "The page has been modified in memory since it was loaded from disk and must be written back on eviction", "The page is read-only", "The page is locked in RAM"], ans: 1, exp: "If the dirty bit is 1 when evicting a page, the OS must write it back to backing store (disk); if 0, it can simply be overwritten." },
-            { id: "o13", module: "ossdm", topic: "Virtual Memory & Deadlock", difficulty: "Easy", q: "Which of the following is NOT one of Coffman's 4 necessary conditions for Deadlock?", options: ["Mutual Exclusion", "Hold and Wait", "No Preemption", "Starvation"], ans: 3, exp: "The 4 necessary conditions are Mutual Exclusion, Hold and Wait, No Preemption, and Circular Wait." },
-            { id: "o14", module: "ossdm", topic: "Virtual Memory & Deadlock", difficulty: "Medium", q: "What is the key difference between a Mutex and a Counting Semaphore?", options: ["Mutex is used for disks; Semaphore is for CPU", "A Mutex provides binary locking with ownership (only the locking thread can unlock it); a Semaphore uses a counter for signaling/resource pools", "Semaphore cannot cause deadlock", "They are identical"], ans: 1, exp: "A Mutex has ownership semantics (binary lock). A Semaphore is a counter signaling mechanism where any thread can wait()/signal()." },
-            { id: "o15", module: "ossdm", topic: "Virtual Memory & Deadlock", difficulty: "Hard", q: "Which well-known deadlock avoidance algorithm checks whether granting a resource request leaves the system in a 'Safe State'?", options: ["Dijkstra's Algorithm", "Banker's Algorithm", "Peterson's Algorithm", "LRU Algorithm"], ans: 1, exp: "Banker's Algorithm tests resource allocation requests to guarantee a safe execution sequence exists." },
-            { id: "o16", module: "ossdm", topic: "OS & Linux", difficulty: "Medium", q: "Which Linux command changes the ownership of a file to user 'alice' and group 'dev'?", options: ["chmod alice:dev file.txt", "chown alice:dev file.txt", "chgrp alice file.txt", "ls -l alice:dev file.txt"], ans: 1, exp: "chown changes owner/group, whereas chmod changes permission bits." },
-            { id: "s1", module: "ossdm", topic: "Git & GitHub", difficulty: "Easy", q: "Which Git command moves modified files from the Working Directory to the Staging Area (Index)?", options: ["git commit", "git push", "git add", "git init"], ans: 2, exp: "git add stages changes for the next commit." },
-            { id: "s2", module: "ossdm", topic: "Git & GitHub", difficulty: "Medium", q: "What does 'git pull' actually do under the hood?", options: ["git add + git commit", "git fetch + git merge", "git clone + git push", "git reset + git checkout"], ans: 1, exp: "git pull fetches remote commits and immediately merges them into the current branch." },
-            { id: "s3", module: "ossdm", topic: "Software Engineering & UML", difficulty: "Easy", q: "For good software design, which combination of Cohesion and Coupling is ideal?", options: ["Low Cohesion, High Coupling", "High Cohesion, Low Coupling", "High Cohesion, High Coupling", "Low Cohesion, Low Coupling"], ans: 1, exp: "High cohesion (focused module responsibility) and low coupling (minimal inter-module dependency) yield maintainable systems." },
-            { id: "s4", module: "ossdm", topic: "Software Engineering & UML", difficulty: "Medium", q: "In UML, which diagram represents the dynamic flow of interactions and message ordering between objects over time?", options: ["Class Diagram", "Use Case Diagram", "Sequence Diagram", "Deployment Diagram"], ans: 2, exp: "A Sequence Diagram models time-ordered message exchanges between lifelines/objects." },
-            { id: "s5", module: "ossdm", topic: "Agile, Scrum & Jira", difficulty: "Easy", q: "In Scrum, who is responsible for maximizing product value and managing/prioritizing the Product Backlog?", options: ["Scrum Master", "Product Owner", "QA Lead", "Stakeholder"], ans: 1, exp: "The Product Owner owns and prioritizes the Product Backlog; the Scrum Master facilitates Scrum practices and removes impediments." },
-            { id: "s6", module: "ossdm", topic: "Agile, Scrum & Jira", difficulty: "Medium", q: "In Scrum, what is the typical timebox for a Daily Scrum (Stand-up) meeting?", options: ["5 minutes", "15 minutes", "1 hour", "2 hours"], ans: 1, exp: "The Daily Scrum is strictly timeboxed to 15 minutes." },
-            { id: "s7", module: "ossdm", topic: "DevOps, Docker & Kubernetes", difficulty: "Easy", q: "Which Dockerfile instruction defines the base image from which you build your Docker image?", options: ["RUN", "CMD", "FROM", "COPY"], ans: 2, exp: "Every valid Dockerfile begins with a FROM instruction specifying the parent/base image." },
-            { id: "s8", module: "ossdm", topic: "DevOps, Docker & Kubernetes", difficulty: "Medium", q: "What is the key difference between a Docker Image and a Docker Container?", options: ["Image is running; Container is static", "Image is a read-only template/blueprint; Container is a runnable instance of that image", "Containers cannot run Linux", "Images cannot be pushed to registries"], ans: 1, exp: "Images are immutable templates; containers are live, isolated runtime instances created from images." },
-            { id: "s9", module: "ossdm", topic: "DevOps, Docker & Kubernetes", difficulty: "Hard", q: "In Kubernetes, what is the smallest deployable computing unit that you can create and manage?", options: ["Container", "Node", "Pod", "Deployment"], ans: 2, exp: "A Pod is the smallest deployable unit in Kubernetes and wraps one or more tightly coupled containers." },
-            { id: "s10", module: "ossdm", topic: "Software Testing", difficulty: "Easy", q: "Testing a software application without knowledge of its internal source code or structure is called:", options: ["White-box testing", "Black-box testing", "Unit testing", "Code profiling"], ans: 1, exp: "Black-box testing validates functional requirements strictly through inputs and outputs without inspecting internal code." },
-            { id: "s11", module: "ossdm", topic: "Software Testing", difficulty: "Medium", q: "Which phrase best distinguishes Verification from Validation?", options: ["Verification: 'Are we building the right product?' | Validation: 'Are we building the product right?'", "Verification: 'Are we building the product right?' (static/reviews) | Validation: 'Are we building the right product?' (dynamic/execution)", "Both mean identical regression testing", "Verification only happens after deployment"], ans: 1, exp: "Verification checks conformance to specs (reviews, inspections); Validation checks that the built software satisfies actual user needs (running tests)." },
-            { id: "s12", module: "ossdm", topic: "Software Testing", difficulty: "Medium", q: "In the V-Model of software development, which testing level corresponds directly to High-Level / System Design?", options: ["Unit Testing", "Integration Testing", "Acceptance Testing", "Smoke Testing"], ans: 1, exp: "In the V-Model: Requirements ↔ Acceptance Testing, High-Level Design ↔ Integration Testing, Detailed Design ↔ Unit Testing." },
-            { id: "s13", module: "ossdm", topic: "Selenium", difficulty: "Easy", q: "Which Selenium WebDriver locator is generally the fastest and most reliable when unique on a page?", options: ["XPath", "By.id()", "By.tagName()", "By.linkText()"], ans: 1, exp: "By.id() maps directly to document.getElementById(), making it the fastest and most resilient locator." },
-            { id: "s14", module: "ossdm", topic: "Selenium", difficulty: "Medium", q: "Which Selenium class is used to interact with HTML <select> dropdown menus?", options: ["Dropdown", "Select", "Actions", "WebElementList"], ans: 1, exp: "org.openqa.selenium.support.ui.Select provides selectByVisibleText(), selectByValue(), and selectByIndex()." },
-            { id: "s15", module: "ossdm", topic: "CI/CD & Jenkins", difficulty: "Easy", q: "What is the standard name of the text file placed in a Git repository root to define a Jenkins Pipeline as Code?", options: ["pipeline.json", "Jenkinsfile", "build.jenkins", "ci.xml"], ans: 1, exp: "A Jenkinsfile uses Groovy-based DSL (Declarative or Scripted) to define build, test, and deploy stages." },
-            { id: "s16", module: "ossdm", topic: "CI/CD & Jenkins", difficulty: "Hard", q: "In a Jenkins Master/Controller-Agent (Slave) architecture, what is the primary responsibility of the Agent node?", options: ["Hosting the Jenkins web UI", "Executing the actual build, test, and deployment jobs delegated by the Controller", "Managing user login passwords", "Replacing Git"], ans: 1, exp: "Jenkins Agents offload job execution from the Controller so builds can scale horizontally across OS environments." }
-        ];
+        function findSessionInfo(sessionId) {
+            for (const [modKey, mod] of Object.entries(SYLLABUS_DATA)) {
+                const idx = mod.sessions.findIndex(s => s.id === sessionId);
+                if (idx !== -1) return { modKey, mod, session: mod.sessions[idx], index: idx };
+            }
+            return null;
+        }
+
+        function getSessionQuestions(sessionId) {
+            return QUESTIONS.filter(q => q.sessionId === sessionId);
+        }
 
         // ============================================================
         // 3. STATE & LOCALSTORAGE PERSISTENCE
@@ -847,7 +847,10 @@
             });
 
             if (tabId === "dashboard") updateDashboard();
-            if (tabId === "practice") { populateTopicFilter(); renderPracticeQuestions(); }
+            if (tabId === "practice") {
+                if (activeSessionId) renderTopicDetail();
+                else renderTopicHub();
+            }
             if (tabId === "syllabus") renderSyllabus();
             lucide.createIcons();
             window.scrollTo({ top: 0, behavior: "smooth" });
@@ -860,9 +863,12 @@
             const correct = answeredKeys.filter(k => state.answered[k].correct).length;
             const accuracy = solved ? Math.round((correct / solved) * 100) : 0;
 
+            const heroTotal = document.getElementById("hero-total-q");
+            if (heroTotal) heroTotal.textContent = totalQ;
+
             document.getElementById("stat-solved").textContent = solved;
             document.getElementById("stat-total-q").textContent = `/ ${totalQ}`;
-            document.getElementById("bar-solved").style.width = `${(solved / totalQ) * 100}%`;
+            document.getElementById("bar-solved").style.width = `${totalQ ? (solved / totalQ) * 100 : 0}%`;
 
             document.getElementById("stat-accuracy").textContent = `${accuracy}%`;
             document.getElementById("stat-correct-count").textContent = `${correct} correct`;
@@ -908,10 +914,10 @@
                     state.mockHistory.slice(0, 5).map(m => `
                         <div class="py-2.5 flex items-center justify-between text-xs sm:text-sm">
                             <div>
-                                <span class="font-semibold text-slate-800 dark:text-slate-100">Level ${m.level}</span>
+                                <span class="font-semibold text-slate-800 dark:text-slate-100">${m.level === "Topic" ? "Topic Quiz" : "Level " + m.level}</span>
                                 <span class="text-slate-400 mx-1.5">•</span>
-                                <span class="text-slate-500">${m.scopeLabel}</span>
-                                <div class="text-[11px] text-slate-400">${m.date}</div>
+                                <span class="text-slate-500">${escapeHtml(m.scopeLabel)}</span>
+                                <div class="text-[11px] text-slate-400">${escapeHtml(m.date)}</div>
                             </div>
                             <div class="text-right">
                                 <span class="font-bold ${m.pct >= 70 ? 'text-emerald-500' : m.pct >= 45 ? 'text-amber-500' : 'text-rose-500'}">${m.score}/${m.total} (${m.pct}%)</span>
@@ -922,7 +928,8 @@
         }
 
         function openModulePractice(mod) {
-            document.getElementById("filter-module").value = mod;
+            currentHubModule = mod;
+            activeSessionId = null;
             switchTab("practice");
         }
 
@@ -932,18 +939,34 @@
         }
 
         // ============================================================
-        // 6. TOPIC-WISE MCQ PRACTICE
+        // 6. INDEPENDENT TOPIC HUB & DEDICATED TOPIC SECTIONS
         // ============================================================
-        function populateTopicFilter() {
-            const mod = document.getElementById("filter-module").value;
-            const topicSelect = document.getElementById("filter-topic");
-            const currentVal = topicSelect.value;
+        let currentHubModule = "java";
+        let activeSessionId = null;
 
-            const topics = [...new Set(QUESTIONS.filter(q => mod === "all" || q.module === mod).map(q => q.topic))];
-            topicSelect.innerHTML = `<option value="all">All Topics</option>` +
-                topics.map(t => `<option value="${t}">${t}</option>`).join("");
-            if (topics.includes(currentVal)) topicSelect.value = currentVal;
-        }
+        const MODULE_THEME = {
+            java: {
+                badge: "bg-orange-500/10 text-orange-600 dark:text-orange-400 border-orange-500/20",
+                btnActive: "bg-orange-500 text-white border-orange-500 shadow-sm shadow-orange-500/25",
+                btnSoft: "bg-orange-500/10 text-orange-600 dark:text-orange-400 hover:bg-orange-500 hover:text-white",
+                bar: "bg-orange-500",
+                ring: "hover:border-orange-500/60"
+            },
+            dotnet: {
+                badge: "bg-sky-500/10 text-sky-600 dark:text-sky-400 border-sky-500/20",
+                btnActive: "bg-sky-500 text-white border-sky-500 shadow-sm shadow-sky-500/25",
+                btnSoft: "bg-sky-500/10 text-sky-600 dark:text-sky-400 hover:bg-sky-500 hover:text-white",
+                bar: "bg-sky-500",
+                ring: "hover:border-sky-500/60"
+            },
+            ossdm: {
+                badge: "bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border-emerald-500/20",
+                btnActive: "bg-emerald-500 text-white border-emerald-500 shadow-sm shadow-emerald-500/25",
+                btnSoft: "bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 hover:bg-emerald-500 hover:text-white",
+                bar: "bg-emerald-500",
+                ring: "hover:border-emerald-500/60"
+            }
+        };
 
         function getModuleBadge(mod) {
             if (mod === "java") return `<span class="px-2 py-0.5 rounded bg-orange-500/10 text-orange-600 dark:text-orange-400 text-[11px] font-bold">AC06 Java</span>`;
@@ -957,21 +980,355 @@
             return `<span class="px-2 py-0.5 rounded bg-rose-500/10 text-rose-600 dark:text-rose-400 text-[11px] font-semibold">Hard</span>`;
         }
 
-        function renderPracticeQuestions() {
-            const mod = document.getElementById("filter-module").value;
-            const topic = document.getElementById("filter-topic").value;
+        function selectHubModule(mod) {
+            currentHubModule = mod;
+            activeSessionId = null;
+            renderTopicHub();
+            lucide.createIcons();
+        }
+
+        function renderTopicHub() {
+            document.getElementById("topic-hub-view").classList.remove("hidden");
+            document.getElementById("topic-detail-view").classList.add("hidden");
+
+            const totalSessions = Object.values(SYLLABUS_DATA).reduce((acc, m) => acc + m.sessions.length, 0);
+            const hubBadge = document.getElementById("hub-summary-badge");
+            if (hubBadge) hubBadge.textContent = `${totalSessions} Topics • ${QUESTIONS.length} MCQs`;
+
+            // Update module tabs
+            document.querySelectorAll(".hub-mod-btn").forEach(btn => {
+                const m = btn.dataset.hubMod;
+                const active = m === currentHubModule;
+                const theme = MODULE_THEME[m];
+                btn.className = `hub-mod-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold border transition flex items-center gap-2 ${active ? theme.btnActive : 'bg-white dark:bg-slate-900 border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800'}`;
+                const cntEl = document.getElementById(`hub-count-${m}`);
+                if (cntEl) cntEl.textContent = `${SYLLABUS_DATA[m].sessions.length}`;
+            });
+
+            const mod = SYLLABUS_DATA[currentHubModule];
+            const theme = MODULE_THEME[currentHubModule];
+            const modQs = QUESTIONS.filter(q => q.module === currentHubModule);
+            const modSolved = modQs.filter(q => state.answered[q.id]);
+            const modCorrect = modSolved.filter(q => state.answered[q.id].correct).length;
+            const modAcc = modSolved.length ? Math.round((modCorrect / modSolved.length) * 100) : 0;
+
+            let modTopicsTotal = 0, modTopicsDone = 0;
+            mod.sessions.forEach(s => {
+                s.topics.forEach((_, i) => {
+                    modTopicsTotal++;
+                    if (state.syllabusDone[`${s.id}-${i}`]) modTopicsDone++;
+                });
+            });
+
+            document.getElementById("hub-module-banner").innerHTML = `
+                <div class="space-y-1">
+                    <div class="flex items-center gap-2">
+                        <span class="px-2.5 py-0.5 rounded-lg border text-xs font-bold ${theme.badge}">${escapeHtml(mod.code)}</span>
+                        <span class="text-xs text-slate-500">${escapeHtml(mod.duration)}</span>
+                    </div>
+                    <h3 class="text-lg sm:text-xl font-bold">${escapeHtml(mod.name)}</h3>
+                </div>
+                <div class="flex flex-wrap items-center gap-4 text-xs sm:text-sm shrink-0">
+                    <div class="text-center">
+                        <div class="font-bold font-mono text-base">${modQs.length}</div>
+                        <div class="text-[11px] text-slate-500">Total MCQs</div>
+                    </div>
+                    <div class="h-8 w-px bg-slate-200 dark:bg-slate-800"></div>
+                    <div class="text-center">
+                        <div class="font-bold font-mono text-base">${modSolved.length}/${modQs.length}</div>
+                        <div class="text-[11px] text-slate-500">Solved</div>
+                    </div>
+                    <div class="h-8 w-px bg-slate-200 dark:bg-slate-800"></div>
+                    <div class="text-center">
+                        <div class="font-bold font-mono text-base ${modAcc >= 70 ? 'text-emerald-500' : modAcc >= 40 ? 'text-amber-500' : 'text-slate-700 dark:text-slate-200'}">${modAcc}%</div>
+                        <div class="text-[11px] text-slate-500">Accuracy</div>
+                    </div>
+                    <div class="h-8 w-px bg-slate-200 dark:bg-slate-800"></div>
+                    <div class="text-center">
+                        <div class="font-bold font-mono text-base">${modTopicsDone}/${modTopicsTotal}</div>
+                        <div class="text-[11px] text-slate-500">Revised</div>
+                    </div>
+                </div>
+            `;
+
+            const query = (document.getElementById("hub-search").value || "").toLowerCase().trim();
+            const matchedSessions = mod.sessions.filter(s => {
+                if (!query) return true;
+                return s.title.toLowerCase().includes(query) ||
+                    s.id.toLowerCase().includes(query) ||
+                    s.topics.some(t => t.toLowerCase().includes(query));
+            });
+
+            const grid = document.getElementById("topic-hub-grid");
+            if (!matchedSessions.length) {
+                grid.innerHTML = `<div class="col-span-full text-center py-12 bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 text-slate-500 text-sm">No topics or subtopics match "${escapeHtml(query)}".</div>`;
+                return;
+            }
+
+            grid.innerHTML = matchedSessions.map(s => {
+                const sQs = getSessionQuestions(s.id);
+                const sSolved = sQs.filter(q => state.answered[q.id]);
+                const sCorrect = sSolved.filter(q => state.answered[q.id].correct).length;
+                const sAcc = sSolved.length ? Math.round((sCorrect / sSolved.length) * 100) : 0;
+                const sPct = sQs.length ? Math.round((sSolved.length / sQs.length) * 100) : 0;
+                const sylDoneCount = s.topics.filter((_, idx) => state.syllabusDone[`${s.id}-${idx}`]).length;
+                const easyCount = sQs.filter(q => q.difficulty === "Easy").length;
+                const medCount = sQs.filter(q => q.difficulty === "Medium").length;
+                const hardCount = sQs.filter(q => q.difficulty === "Hard").length;
+
+                const visibleTags = s.topics.slice(0, 3);
+                const extraTags = Math.max(0, s.topics.length - visibleTags.length);
+
+                return `
+                    <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 ${theme.ring} rounded-2xl p-5 shadow-sm flex flex-col justify-between transition-all hover:shadow-md">
+                        <div class="space-y-3">
+                            <div class="flex items-center justify-between gap-2">
+                                <span class="px-2 py-0.5 rounded-md border text-[11px] font-mono font-bold uppercase ${theme.badge}">${escapeHtml(s.id)}</span>
+                                <div class="flex items-center gap-1.5">
+                                    <span class="px-2 py-0.5 rounded-md bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 text-[11px] font-bold">${sQs.length} MCQs</span>
+                                    <span class="px-2 py-0.5 rounded-md bg-indigo-500/10 text-indigo-600 dark:text-indigo-400 text-[11px] font-semibold">${s.topics.length} subtopics</span>
+                                </div>
+                            </div>
+
+                            <h4 onclick="openTopicSection('${s.id}')" class="font-bold text-sm sm:text-base leading-snug cursor-pointer hover:text-indigo-600 dark:hover:text-indigo-400 transition">
+                                ${escapeHtml(s.title)}
+                            </h4>
+
+                            <div class="flex flex-wrap gap-1.5">
+                                ${visibleTags.map(tag => `<span class="px-2 py-0.5 rounded-md bg-slate-100 dark:bg-slate-800/80 text-slate-600 dark:text-slate-300 text-[11px] truncate max-w-[180px]" title="${escapeHtml(tag)}">${escapeHtml(tag)}</span>`).join("")}
+                                ${extraTags ? `<span class="px-2 py-0.5 rounded-md bg-slate-100 dark:bg-slate-800/80 text-slate-400 text-[11px]">+${extraTags} more</span>` : ""}
+                            </div>
+
+                            <div class="flex items-center gap-2 text-[10px] font-semibold text-slate-500 pt-1">
+                                <span class="px-1.5 py-0.5 rounded bg-emerald-500/10 text-emerald-600 dark:text-emerald-400">E: ${easyCount}</span>
+                                <span class="px-1.5 py-0.5 rounded bg-amber-500/10 text-amber-600 dark:text-amber-400">M: ${medCount}</span>
+                                <span class="px-1.5 py-0.5 rounded bg-rose-500/10 text-rose-600 dark:text-rose-400">H: ${hardCount}</span>
+                                <span class="ml-auto text-slate-400">Syllabus: ${sylDoneCount}/${s.topics.length}</span>
+                            </div>
+                        </div>
+
+                        <div class="mt-4 pt-3 border-t border-slate-100 dark:border-slate-800 space-y-3">
+                            <div class="space-y-1">
+                                <div class="flex justify-between text-[11px]">
+                                    <span class="text-slate-500">${sSolved.length} / ${sQs.length} solved</span>
+                                    <span class="font-semibold ${sSolved.length ? (sAcc >= 70 ? 'text-emerald-500' : sAcc >= 45 ? 'text-amber-500' : 'text-rose-500') : 'text-slate-400'}">${sSolved.length ? sAcc + '% acc' : 'Not started'}</span>
+                                </div>
+                                <div class="w-full bg-slate-100 dark:bg-slate-800 h-1.5 rounded-full overflow-hidden">
+                                    <div class="${theme.bar} h-full rounded-full transition-all duration-300" style="width: ${sPct}%"></div>
+                                </div>
+                            </div>
+                            <div class="flex gap-2">
+                                <button onclick="openTopicSection('${s.id}')" class="flex-1 py-2 rounded-xl ${theme.btnSoft} text-xs font-semibold transition flex items-center justify-center gap-1.5">
+                                    Open Section <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i>
+                                </button>
+                                <button onclick="startTopicQuiz('${s.id}')" class="px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800 text-xs font-semibold transition flex items-center gap-1" title="Take timed quiz for this topic">
+                                    <i data-lucide="timer" class="w-3.5 h-3.5"></i> Quiz
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            }).join("");
+        }
+
+        function openTopicSection(sessionId, filterSubtopic = "all") {
+            const info = findSessionInfo(sessionId);
+            if (!info) return;
+            currentHubModule = info.modKey;
+            activeSessionId = sessionId;
+
+            // Ensure Practice tab is visible
+            document.querySelectorAll(".tab-content").forEach(el => el.classList.add("hidden"));
+            document.getElementById("tab-practice").classList.remove("hidden");
+            document.querySelectorAll(".nav-btn").forEach(btn => {
+                const active = btn.dataset.tab === "practice";
+                btn.classList.toggle("bg-white", active);
+                btn.classList.toggle("dark:bg-slate-800", active);
+                btn.classList.toggle("text-indigo-600", active);
+                btn.classList.toggle("dark:text-indigo-400", active);
+                btn.classList.toggle("shadow-sm", active);
+                btn.classList.toggle("text-slate-600", !active);
+                btn.classList.toggle("dark:text-slate-400", !active);
+            });
+
+            // Reset filters (optionally pre-selecting a subtopic)
+            document.getElementById("filter-difficulty").value = "all";
+            document.getElementById("filter-status").value = "all";
+            document.getElementById("filter-search").value = "";
+
+            renderTopicDetail(filterSubtopic);
+            lucide.createIcons();
+            window.scrollTo({ top: 0, behavior: "smooth" });
+        }
+
+        function closeTopicSection() {
+            activeSessionId = null;
+            renderTopicHub();
+            lucide.createIcons();
+            window.scrollTo({ top: 0, behavior: "smooth" });
+        }
+
+        function navigateAdjacentTopic(delta) {
+            const info = findSessionInfo(activeSessionId);
+            if (!info) return;
+            const nextIdx = info.index + delta;
+            if (nextIdx >= 0 && nextIdx < info.mod.sessions.length) {
+                openTopicSection(info.mod.sessions[nextIdx].id);
+            }
+        }
+
+        function toggleTopicSyllabusCheckbox(sessionId, idx) {
+            const key = `${sessionId}-${idx}`;
+            state.syllabusDone[key] = !state.syllabusDone[key];
+            saveState();
+            const currentSub = document.getElementById("filter-subtopic").value;
+            renderTopicDetail(currentSub);
+            lucide.createIcons();
+        }
+
+        function filterBySubtopicChip(subtopic) {
+            const sel = document.getElementById("filter-subtopic");
+            sel.value = (sel.value === subtopic) ? "all" : subtopic;
+            renderTopicQuestions();
+        }
+
+        function resetTopicFilters() {
+            document.getElementById("filter-subtopic").value = "all";
+            document.getElementById("filter-difficulty").value = "all";
+            document.getElementById("filter-status").value = "all";
+            document.getElementById("filter-search").value = "";
+            renderTopicQuestions();
+        }
+
+        function resetTopicProgress(sessionId) {
+            const info = findSessionInfo(sessionId);
+            if (!info) return;
+            openModal(
+                `Reset "${info.session.title}"?`,
+                "This will clear your saved MCQ answers for this topic only so you can re-practice from scratch.",
+                () => {
+                    getSessionQuestions(sessionId).forEach(q => { delete state.answered[q.id]; });
+                    saveState();
+                    closeModal();
+                    renderTopicDetail(document.getElementById("filter-subtopic").value);
+                    lucide.createIcons();
+                }
+            );
+        }
+
+        function renderTopicDetail(selectedSubtopic = null) {
+            const info = findSessionInfo(activeSessionId);
+            if (!info) { closeTopicSection(); return; }
+            const { modKey, mod, session, index } = info;
+            const theme = MODULE_THEME[modKey];
+
+            document.getElementById("topic-hub-view").classList.add("hidden");
+            document.getElementById("topic-detail-view").classList.remove("hidden");
+
+            document.getElementById("td-back-label").textContent = `Back to ${mod.code} Topics`;
+            document.getElementById("td-prev-btn").disabled = index === 0;
+            document.getElementById("td-next-btn").disabled = index === mod.sessions.length - 1;
+
+            const sQs = getSessionQuestions(session.id);
+            const sSolved = sQs.filter(q => state.answered[q.id]);
+            const sCorrect = sSolved.filter(q => state.answered[q.id].correct).length;
+            const sAcc = sSolved.length ? Math.round((sCorrect / sSolved.length) * 100) : 0;
+            const sPct = sQs.length ? Math.round((sSolved.length / sQs.length) * 100) : 0;
+
+            document.getElementById("td-hero").innerHTML = `
+                <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+                    <div class="space-y-2">
+                        <div class="flex flex-wrap items-center gap-2">
+                            ${getModuleBadge(modKey)}
+                            <span class="px-2 py-0.5 rounded border text-[11px] font-mono font-bold uppercase ${theme.badge}">${escapeHtml(session.id)}</span>
+                            <span class="text-xs text-slate-500">Topic ${index + 1} of ${mod.sessions.length}</span>
+                        </div>
+                        <h2 class="text-xl sm:text-2xl font-extrabold tracking-tight">${escapeHtml(session.title)}</h2>
+                        <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400">
+                            ${sQs.length} syllabus-aligned MCQs covering all ${session.topics.length} subtopics.
+                        </p>
+                    </div>
+                    <div class="flex flex-wrap items-center gap-2 shrink-0">
+                        <button onclick="startTopicQuiz('${session.id}')" class="px-4 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs sm:text-sm font-semibold transition shadow-md shadow-indigo-500/20 flex items-center gap-1.5">
+                            <i data-lucide="timer" class="w-4 h-4"></i> Take Timed Quiz (${sQs.length} Qs)
+                        </button>
+                        <button onclick="resetTopicProgress('${session.id}')" class="px-3 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 hover:bg-rose-500/10 hover:text-rose-500 hover:border-rose-500/40 text-xs font-semibold transition flex items-center gap-1">
+                            <i data-lucide="rotate-ccw" class="w-3.5 h-3.5"></i> Reset
+                        </button>
+                    </div>
+                </div>
+                <div class="space-y-1.5 pt-1">
+                    <div class="flex flex-wrap justify-between text-xs font-medium">
+                        <span class="text-slate-500">Progress: <strong class="text-slate-800 dark:text-slate-100">${sSolved.length} / ${sQs.length}</strong> solved (${sCorrect} correct)</span>
+                        <span class="font-bold ${sSolved.length ? (sAcc >= 70 ? 'text-emerald-500' : sAcc >= 45 ? 'text-amber-500' : 'text-rose-500') : 'text-slate-400'}">Accuracy: ${sAcc}%</span>
+                    </div>
+                    <div class="w-full bg-slate-100 dark:bg-slate-800 h-2 rounded-full overflow-hidden">
+                        <div class="${theme.bar} h-full rounded-full transition-all duration-300" style="width: ${sPct}%"></div>
+                    </div>
+                </div>
+            `;
+
+            // Syllabus checklist & subtopic MCQ counts
+            const sylDoneCount = session.topics.filter((_, idx) => state.syllabusDone[`${session.id}-${idx}`]).length;
+            document.getElementById("td-syl-badge").textContent = `${sylDoneCount}/${session.topics.length} revised`;
+
+            const subSel = document.getElementById("filter-subtopic");
+            const prevSubVal = selectedSubtopic !== null ? selectedSubtopic : subSel.value;
+
+            document.getElementById("td-subtopics-list").innerHTML = session.topics.map((t, idx) => {
+                const key = `${session.id}-${idx}`;
+                const checked = !!state.syllabusDone[key];
+                const cnt = sQs.filter(q => q.subtopic === t).length;
+                return `
+                    <div class="flex items-start justify-between gap-2 p-2.5 rounded-xl border border-slate-100 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-950/50">
+                        <label class="flex items-start gap-2.5 cursor-pointer flex-1 min-w-0">
+                            <input type="checkbox" ${checked ? "checked" : ""} onchange="toggleTopicSyllabusCheckbox('${session.id}', ${idx})" class="mt-0.5 w-4 h-4 rounded accent-indigo-600 cursor-pointer shrink-0">
+                            <span class="text-xs leading-snug ${checked ? 'line-through text-slate-400' : 'text-slate-700 dark:text-slate-200'}">${escapeHtml(t)}</span>
+                        </label>
+                        <button onclick="filterBySubtopicChip(${escapeHtml(JSON.stringify(t))})" class="px-2 py-0.5 rounded-md bg-indigo-500/10 hover:bg-indigo-600 hover:text-white text-indigo-600 dark:text-indigo-400 text-[10px] font-bold shrink-0 transition" title="Filter MCQs for this subtopic">
+                            ${cnt} Qs
+                        </button>
+                    </div>
+                `;
+            }).join("");
+
+            subSel.innerHTML = `<option value="all">All Subtopics (${sQs.length})</option>` +
+                session.topics.map(t => {
+                    const cnt = sQs.filter(q => q.subtopic === t).length;
+                    return `<option value="${escapeHtml(t)}">${escapeHtml(t)} (${cnt})</option>`;
+                }).join("");
+            if (prevSubVal === "all" || session.topics.includes(prevSubVal)) subSel.value = prevSubVal;
+            else subSel.value = "all";
+
+            renderTopicQuestions();
+        }
+
+        function renderTopicQuestions() {
+            const sessionId = activeSessionId;
+            if (!sessionId) return;
+            const sQs = getSessionQuestions(sessionId);
+            const sub = document.getElementById("filter-subtopic").value;
             const diff = document.getElementById("filter-difficulty").value;
+            const status = document.getElementById("filter-status").value;
             const search = document.getElementById("filter-search").value.toLowerCase().trim();
 
-            const filtered = QUESTIONS.filter(q => {
-                if (mod !== "all" && q.module !== mod) return false;
-                if (topic !== "all" && q.topic !== topic) return false;
+            const filtered = sQs.filter(q => {
+                if (sub !== "all" && q.subtopic !== sub) return false;
                 if (diff !== "all" && q.difficulty !== diff) return false;
-                if (search && !(q.q.toLowerCase().includes(search) || q.topic.toLowerCase().includes(search) || q.exp.toLowerCase().includes(search))) return false;
+                const prev = state.answered[q.id];
+                if (status === "unsolved" && prev) return false;
+                if (status === "correct" && (!prev || !prev.correct)) return false;
+                if (status === "incorrect" && (!prev || prev.correct)) return false;
+                if (search && !(
+                    q.q.toLowerCase().includes(search) ||
+                    (q.subtopic || "").toLowerCase().includes(search) ||
+                    q.exp.toLowerCase().includes(search) ||
+                    q.options.some(o => o.toLowerCase().includes(search))
+                )) return false;
                 return true;
             });
 
-            document.getElementById("practice-count").textContent = `${filtered.length} question${filtered.length === 1 ? "" : "s"}`;
+            document.getElementById("practice-count").textContent = `Showing ${filtered.length} of ${sQs.length} question${sQs.length === 1 ? "" : "s"}`;
             const container = document.getElementById("practice-list");
 
             if (!filtered.length) {
@@ -987,12 +1344,12 @@
                             <div class="flex flex-wrap items-center gap-2">
                                 <span class="text-xs font-mono font-bold text-slate-400">#${idx + 1}</span>
                                 ${getModuleBadge(q.module)}
-                                <span class="text-xs text-slate-500 dark:text-slate-400 font-medium">${q.topic}</span>
+                                ${q.subtopic ? `<span class="px-2 py-0.5 rounded bg-indigo-500/10 text-indigo-600 dark:text-indigo-300 text-[11px] font-medium">${escapeHtml(q.subtopic)}</span>` : ``}
                                 ${getDiffBadge(q.difficulty)}
                             </div>
-                            ${prev ? (prev.correct ? `<span class="text-xs font-bold text-emerald-500 flex items-center gap-1">✓ Correct</span>` : `<span class="text-xs font-bold text-rose-500 flex items-center gap-1">✕ Incorrect</span>`) : ``}
+                            ${prev ? (prev.correct ? `<span class="text-xs font-bold text-emerald-500 flex items-center gap-1">✓ Correct</span>` : `<span class="text-xs font-bold text-rose-500 flex items-center gap-1">✕ Incorrect</span>`) : `<span class="text-[11px] text-slate-400">Unsolved</span>`}
                         </div>
-                        <p class="font-semibold text-sm sm:text-base leading-relaxed">${q.q}</p>
+                        <p class="font-semibold text-sm sm:text-base leading-relaxed">${escapeHtml(q.q)}</p>
                         <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
                             ${q.options.map((opt, oi) => {
                                 let cls = "border-slate-200 dark:border-slate-700 hover:border-indigo-500 hover:bg-indigo-500/5";
@@ -1004,14 +1361,14 @@
                                 return `
                                     <button onclick="answerPractice('${q.id}', ${oi})" class="text-left px-4 py-3 rounded-xl border text-xs sm:text-sm transition flex items-start gap-2.5 ${cls}">
                                         <span class="font-mono font-bold text-xs opacity-70 mt-0.5">${String.fromCharCode(65 + oi)}.</span>
-                                        <span>${opt}</span>
+                                        <span>${escapeHtml(opt)}</span>
                                     </button>
                                 `;
                             }).join("")}
                         </div>
                         ${prev ? `
                             <div class="p-4 rounded-xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700 text-xs sm:text-sm leading-relaxed">
-                                <span class="font-bold text-indigo-600 dark:text-indigo-400">Explanation:</span> ${q.exp}
+                                <span class="font-bold text-indigo-600 dark:text-indigo-400">Explanation:</span> ${escapeHtml(q.exp)}
                             </div>
                         ` : ``}
                     </div>
@@ -1024,7 +1381,10 @@
             if (!q) return;
             state.answered[qId] = { selected: optIdx, correct: optIdx === q.ans };
             saveState();
-            renderPracticeQuestions();
+            if (activeSessionId) {
+                renderTopicDetail();
+                lucide.createIcons();
+            }
         }
 
         // ============================================================
@@ -1049,6 +1409,50 @@
                 [a[i], a[j]] = [a[j], a[i]];
             }
             return a;
+        }
+
+        function startTopicQuiz(sessionId) {
+            const info = findSessionInfo(sessionId);
+            if (!info) return;
+            const sQs = shuffleArray(getSessionQuestions(sessionId));
+            if (!sQs.length) return;
+            const mins = Math.max(10, Math.ceil(sQs.length * 1.25));
+
+            mockSession = {
+                level: "Topic",
+                scope: sessionId,
+                scopeLabel: info.session.title,
+                questions: sQs,
+                answers: {},
+                flags: {},
+                currentIndex: 0,
+                timeLeft: mins * 60,
+                timerId: null
+            };
+
+            document.querySelectorAll(".tab-content").forEach(el => el.classList.add("hidden"));
+            document.getElementById("tab-mock").classList.remove("hidden");
+            document.querySelectorAll(".nav-btn").forEach(btn => {
+                const active = btn.dataset.tab === "mock";
+                btn.classList.toggle("bg-white", active);
+                btn.classList.toggle("dark:bg-slate-800", active);
+                btn.classList.toggle("text-indigo-600", active);
+                btn.classList.toggle("dark:text-indigo-400", active);
+                btn.classList.toggle("shadow-sm", active);
+                btn.classList.toggle("text-slate-600", !active);
+                btn.classList.toggle("dark:text-slate-400", !active);
+            });
+
+            document.getElementById("mock-setup").classList.add("hidden");
+            document.getElementById("mock-results").classList.add("hidden");
+            document.getElementById("mock-runner").classList.remove("hidden");
+
+            document.getElementById("mock-title-badge").textContent = `Topic Quiz • ${info.session.id.toUpperCase()} • ${sQs.length} Marks`;
+            renderMockQuestion();
+            renderMockPalette();
+            startMockTimer();
+            lucide.createIcons();
+            window.scrollTo({ top: 0, behavior: "smooth" });
         }
 
         function startMockTest(level) {
@@ -1134,7 +1538,7 @@
                 return `
                     <button onclick="selectMockOption('${q.id}', ${oi})" class="w-full text-left px-4 py-3.5 rounded-xl border text-sm transition flex items-start gap-3 ${active ? 'border-indigo-500 bg-indigo-500/10 text-indigo-700 dark:text-indigo-300 font-semibold ring-1 ring-indigo-500' : 'border-slate-200 dark:border-slate-700 hover:border-indigo-400 hover:bg-slate-50 dark:hover:bg-slate-800/60'}">
                         <span class="font-mono font-bold text-xs mt-0.5">${String.fromCharCode(65 + oi)}.</span>
-                        <span>${opt}</span>
+                        <span>${escapeHtml(opt)}</span>
                     </button>
                 `;
             }).join("");
@@ -1235,7 +1639,10 @@
             document.getElementById("mock-runner").classList.add("hidden");
             document.getElementById("mock-results").classList.remove("hidden");
 
-            document.getElementById("res-subtitle").textContent = `Level ${mockSession.level} • ${mockSession.scopeLabel}`;
+            const primaryBtn = document.getElementById("res-primary-btn");
+            if (primaryBtn) primaryBtn.textContent = mockSession.level === "Topic" ? "Back to Topic Section" : "Take Another Mock";
+
+            document.getElementById("res-subtitle").textContent = `${mockSession.level === "Topic" ? "Topic Quiz" : "Level " + mockSession.level} • ${mockSession.scopeLabel}`;
             document.getElementById("res-score").textContent = `${correct}/${total}`;
             document.getElementById("res-pct").textContent = `${pct}%`;
             document.getElementById("res-correct").textContent = correct;
@@ -1246,17 +1653,17 @@
                 const isRight = sel === q.ans;
                 return `
                     <div class="bg-white dark:bg-slate-900 border ${isRight ? 'border-emerald-500/40' : 'border-rose-500/40'} rounded-2xl p-5 space-y-2">
-                        <div class="flex items-center justify-between text-xs">
-                            <span class="font-bold text-slate-400">Q${i + 1} • ${q.topic}</span>
+                        <div class="flex items-center justify-between text-xs gap-2 flex-wrap">
+                            <span class="font-bold text-slate-400">Q${i + 1} • ${escapeHtml(q.subtopic || q.topic)}</span>
                             <span class="font-bold ${isRight ? 'text-emerald-500' : 'text-rose-500'}">${isRight ? '✓ Correct (+1)' : sel === undefined ? '— Skipped (0)' : '✕ Incorrect (0)'}</span>
                         </div>
-                        <p class="font-semibold text-sm">${q.q}</p>
+                        <p class="font-semibold text-sm">${escapeHtml(q.q)}</p>
                         <div class="text-xs space-y-1 pt-1">
-                            <div><span class="text-slate-500">Your Answer:</span> <span class="${isRight ? 'text-emerald-600 dark:text-emerald-400 font-semibold' : 'text-rose-500 font-semibold'}">${sel !== undefined ? q.options[sel] : 'Not Answered'}</span></div>
-                            ${!isRight ? `<div><span class="text-slate-500">Correct Answer:</span> <span class="text-emerald-600 dark:text-emerald-400 font-semibold">${q.options[q.ans]}</span></div>` : ''}
+                            <div><span class="text-slate-500">Your Answer:</span> <span class="${isRight ? 'text-emerald-600 dark:text-emerald-400 font-semibold' : 'text-rose-500 font-semibold'}">${sel !== undefined ? escapeHtml(q.options[sel]) : 'Not Answered'}</span></div>
+                            ${!isRight ? `<div><span class="text-slate-500">Correct Answer:</span> <span class="text-emerald-600 dark:text-emerald-400 font-semibold">${escapeHtml(q.options[q.ans])}</span></div>` : ''}
                         </div>
                         <div class="p-3 rounded-xl bg-slate-50 dark:bg-slate-800/70 text-xs text-slate-600 dark:text-slate-300 mt-2">
-                            <strong class="text-indigo-500">Explanation:</strong> ${q.exp}
+                            <strong class="text-indigo-500">Explanation:</strong> ${escapeHtml(q.exp)}
                         </div>
                     </div>
                 `;
@@ -1267,9 +1674,13 @@
         }
 
         function backToMockSetup() {
+            const wasTopic = mockSession.level === "Topic" && mockSession.scope;
             document.getElementById("mock-results").classList.add("hidden");
             document.getElementById("mock-runner").classList.add("hidden");
             document.getElementById("mock-setup").classList.remove("hidden");
+            if (wasTopic) {
+                openTopicSection(mockSession.scope);
+            }
         }
 
         // ============================================================
@@ -1308,26 +1719,38 @@
                     if (!matchedTopics.length) return "";
 
                     const doneInSession = s.topics.filter((_, idx) => state.syllabusDone[`${s.id}-${idx}`]).length;
+                    const qCount = getSessionQuestions(s.id).length;
                     return `
                         <details ${query ? "open" : ""} class="group border border-slate-200 dark:border-slate-800 rounded-xl overflow-hidden bg-slate-50/50 dark:bg-slate-950/40">
-                            <summary class="cursor-pointer px-4 py-3 flex items-center justify-between text-sm font-semibold hover:bg-slate-100 dark:hover:bg-slate-800/60 transition select-none">
+                            <summary class="cursor-pointer px-4 py-3 flex flex-wrap items-center justify-between gap-2 text-sm font-semibold hover:bg-slate-100 dark:hover:bg-slate-800/60 transition select-none">
                                 <span class="flex items-center gap-2">
                                     <i data-lucide="chevron-right" class="w-4 h-4 text-slate-400 transition-transform group-open:rotate-90"></i>
-                                    ${s.title}
+                                    ${escapeHtml(s.title)}
                                 </span>
-                                <span class="text-xs font-mono px-2 py-0.5 rounded-full bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-500">
-                                    ${doneInSession}/${s.topics.length}
+                                <span class="flex items-center gap-2">
+                                    <button type="button" onclick="event.preventDefault(); event.stopPropagation(); openTopicSection('${s.id}');" class="px-2.5 py-1 rounded-lg bg-indigo-500/10 hover:bg-indigo-600 text-indigo-600 dark:text-indigo-400 hover:text-white text-[11px] font-bold transition">
+                                        Practice ${qCount} MCQs →
+                                    </button>
+                                    <span class="text-xs font-mono px-2 py-0.5 rounded-full bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-500">
+                                        ${doneInSession}/${s.topics.length}
+                                    </span>
                                 </span>
                             </summary>
                             <div class="px-4 py-3 space-y-2 border-t border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900">
                                 ${matchedTopics.map(({ t, idx }) => {
                                     const key = `${s.id}-${idx}`;
                                     const checked = !!state.syllabusDone[key];
+                                    const subCount = getSessionQuestions(s.id).filter(q => q.subtopic === t).length;
                                     return `
-                                        <label class="flex items-start gap-3 cursor-pointer p-2 rounded-lg hover:bg-slate-50 dark:hover:bg-slate-800/50 transition">
-                                            <input type="checkbox" ${checked ? "checked" : ""} onchange="toggleSyllabusTopic('${key}')" class="mt-0.5 w-4 h-4 rounded accent-indigo-600 cursor-pointer">
-                                            <span class="text-xs sm:text-sm ${checked ? 'line-through text-slate-400' : 'text-slate-700 dark:text-slate-200'}">${t}</span>
-                                        </label>
+                                        <div class="flex items-center justify-between gap-2 p-2 rounded-lg hover:bg-slate-50 dark:hover:bg-slate-800/50 transition">
+                                            <label class="flex items-start gap-3 cursor-pointer flex-1 min-w-0">
+                                                <input type="checkbox" ${checked ? "checked" : ""} onchange="toggleSyllabusTopic('${key}')" class="mt-0.5 w-4 h-4 rounded accent-indigo-600 cursor-pointer">
+                                                <span class="text-xs sm:text-sm ${checked ? 'line-through text-slate-400' : 'text-slate-700 dark:text-slate-200'}">${escapeHtml(t)}</span>
+                                            </label>
+                                            <button onclick="openTopicSection('${s.id}', ${escapeHtml(JSON.stringify(t))})" class="px-2 py-0.5 rounded bg-slate-100 dark:bg-slate-800 hover:bg-indigo-500/15 hover:text-indigo-600 dark:hover:text-indigo-400 text-[10px] font-semibold text-slate-500 shrink-0 transition">
+                                                ${subCount} Qs
+                                            </button>
+                                        </div>
                                     `;
                                 }).join("")}
                             </div>
